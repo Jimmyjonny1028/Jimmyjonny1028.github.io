@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Samuel Wilden — TypeScript, React &amp; Python Developer</title>
+  <meta name="description" content="Freelance TypeScript, React, Node.js, and Python developer. Fast bugfixes, automation scripts, API integrations, and production web engineering with full test coverage." />
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #121826;
+      --surface-2: #182032;
+      --border: #253047;
+      --text: #e6edf7;
+      --muted: #93a4be;
+      --accent: #3b82f6;
+      --accent-hover: #60a5fa;
+      --green: #22c55e;
+      --green-bg: rgba(34, 197, 94, 0.12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at 20% 0%, #16213a 0%, var(--bg) 52%);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent-hover); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    header {
+      padding: 28px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+    .brand span { color: var(--accent-hover); }
+    nav { display: flex; gap: 20px; align-items: center; font-size: 0.95rem; }
+    nav a { color: var(--muted); }
+    nav a:hover { color: var(--text); text-decoration: none; }
+    .hero {
+      padding: 72px 0 56px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--green-bg);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 20px;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      display: inline-block;
+    }
+    h1 {
+      font-size: clamp(2rem, 4.5vw, 3.1rem);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      margin-bottom: 18px;
+      max-width: 780px;
+    }
+    .subtitle {
+      font-size: 1.12rem;
+      color: var(--muted);
+      max-width: 680px;
+      margin-bottom: 30px;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.96rem;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover { text-decoration: none; transform: translateY(-1px); }
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--accent-hover); background: var(--surface-2); }
+    .stack-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: 8px;
+    }
+    section {
+      padding: 48px 0;
+      border-top: 1px solid var(--border);
+    }
+    h2 {
+      font-size: 1.55rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+    .section-desc {
+      color: var(--muted);
+      margin-bottom: 28px;
+      max-width: 680px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 18px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+    .card p {
+      font-size: 0.93rem;
+      color: var(--muted);
+    }
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+    .price {
+      font-weight: 700;
+      color: #93c5fd;
+      font-size: 1rem;
+    }
+    .eta { color: var(--muted); font-size: 0.85rem; }
+    .pr-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      transition: border-color 0.15s ease;
+    }
+    .pr-card:hover { border-color: var(--accent); }
+    .pr-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82rem;
+    }
+    .pr-repo { color: var(--accent-hover); font-weight: 600; }
+    .pr-status {
+      color: #86efac;
+      background: var(--green-bg);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+    }
+    .pr-title {
+      font-weight: 600;
+      font-size: 0.98rem;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+    .pr-desc {
+      font-size: 0.89rem;
+      color: var(--muted);
+    }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .step-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82rem;
+      color: var(--accent-hover);
+      margin-bottom: 6px;
+    }
+    .cta-box {
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.14), rgba(34, 197, 94, 0.08));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    footer {
+      padding: 32px 0 48px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">Samuel Wilden <span>/ dev</span></div>
+      <nav>
+        <a href="#services">Services</a>
+        <a href="#work">Verified Code</a>
+        <a href="#process">Process</a>
+        <a href="https://github.com/Jimmyjonny1028" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.upwork.com/freelancers/~01c9c58ad493f67dd3" target="_blank" rel="noopener">Upwork</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" style="border-top: none;">
+        <div class="badge"><span class="dot"></span> Available for Bugfixes, Automation &amp; Sprint Projects</div>
+        <h1>TypeScript, React &amp; Python engineering — shipped cleanly with tests.</h1>
+        <p class="subtitle">
+          I help founders, agencies, and engineering teams squash stubborn bugs, build reliable Python automation scripts, and ship full-stack TypeScript/React features fast — with clean diffs and automated regression tests.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://www.upwork.com/freelancers/~01c9c58ad493f67dd3" target="_blank" rel="noopener">Hire Me on Upwork</a>
+          <a class="btn btn-secondary" href="https://github.com/Jimmyjonny1028" target="_blank" rel="noopener">Inspect My GitHub</a>
+        </div>
+        <div class="stack-pills">
+          <span class="pill">TypeScript</span>
+          <span class="pill">React / Next.js</span>
+          <span class="pill">Node.js / Bun</span>
+          <span class="pill">Python</span>
+          <span class="pill">Zod / REST APIs</span>
+          <span class="pill">Playwright / Jest / Vitest</span>
+          <span class="pill">GitHub Actions</span>
+          <span class="pill">Linux / Raspberry Pi</span>
+        </div>
+      </section>
+
+      <section id="services">
+        <h2>Fixed-Price Services</h2>
+        <p class="section-desc">Clear scope, predictable pricing, and fast turnaround. Every deliverable includes clean source code and verification tests.</p>
+        <div class="grid-3">
+          <div class="card">
+            <div>
+              <h3>TypeScript / React / Next.js Bugfix</h3>
+              <p>Track down and fix production bugs, runtime crashes, broken builds, TypeScript/Zod schema issues, API wiring errors, and flaky UI state — backed by unit/regression tests.</p>
+            </div>
+            <div class="price-row">
+              <span class="price">$50 – $250</span>
+              <span class="eta">24–72h delivery</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <h3>Python Automation &amp; Data Pipelines</h3>
+              <p>Custom Python scripts for REST/GraphQL API integrations, CSV/Excel/JSON data transformation, automated reporting, scheduled background jobs, and CLI utilities.</p>
+            </div>
+            <div class="price-row">
+              <span class="price">$60 – $280</span>
+              <span class="eta">24–72h delivery</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <h3>Bots, Webhooks &amp; Micro-Tools</h3>
+              <p>Discord/Telegram bots, webhook integrations, alert monitors, lightweight internal web dashboards, and self-hosted Linux/Docker setups ready to deploy.</p>
+            </div>
+            <div class="price-row">
+              <span class="price">$75 – $300</span>
+              <span class="eta">2–4 day delivery</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="work">
+        <h2>Verified Public Code &amp; Pull Requests</h2>
+        <p class="section-desc">Don't take a bio at face value — inspect real, green-CI TypeScript, React, Zod, parser, and tooling pull requests submitted across production open-source repositories.</p>
+        <div class="grid-2">
+          <a class="pr-card" href="https://github.com/tscircuit/eval/pull/6245" target="_blank" rel="noopener">
+            <div class="pr-meta">
+              <span class="pr-repo">tscircuit/eval #6245</span>
+              <span class="pr-status">CI Passing</span>
+            </div>
+            <div class="pr-title">Resolve Node subpath imports instead of package.json main</div>
+            <div class="pr-desc">Fixed virtual module resolver handling of nested package subpath imports with full unit test coverage.</div>
+          </a>
+
+          <a class="pr-card" href="https://github.com/tscircuit/eval/pull/6246" target="_blank" rel="noopener">
+            <div class="pr-meta">
+              <span class="pr-repo">tscircuit/eval #6246</span>
+              <span class="pr-status">CI Passing</span>
+            </div>
+            <div class="pr-title">Isolate relative imports per directory in virtual evaluator</div>
+            <div class="pr-desc">Prevented cross-directory module cache collisions when sibling directories import identical relative paths.</div>
+          </a>
+
+          <a class="pr-card" href="https://github.com/tscircuit/eval/pull/6247" target="_blank" rel="noopener">
+            <div class="pr-meta">
+              <span class="pr-repo">tscircuit/eval #6247</span>
+              <span class="pr-status">CI Passing</span>
+            </div>
+            <div class="pr-title">Extract minified and same-line ES re-exports</div>
+            <div class="pr-desc">Fixed static import/re-export parser edge cases for minified and single-line barrel modules.</div>
+          </a>
+
+          <a class="pr-card" href="https://github.com/tscircuit/props/pull/1113" target="_blank" rel="noopener">
+            <div class="pr-meta">
+              <span class="pr-repo">tscircuit/props #1113</span>
+              <span class="pr-status">Peer Verified &amp; CI Green</span>
+            </div>
+            <div class="pr-title">Preserve wrlUrl and jscad fields in Zod union schemas</div>
+            <div class="pr-desc">Resolved Zod union branch stripping when multiple CAD model URLs are supplied together; verified end-to-end in core.</div>
+          </a>
+
+          <a class="pr-card" href="https://github.com/tscircuit/props/pull/1114" target="_blank" rel="noopener">
+            <div class="pr-meta">
+              <span class="pr-repo">tscircuit/props #1114</span>
+              <span class="pr-status">Peer Verified &amp; CI Green</span>
+            </div>
+            <div class="pr-title">Enforce positive finite dimensions across hole schemas</div>
+            <div class="pr-desc">Prevented silent NaN/zero/negative dimension parsing across circle, pill, oval, and rect schemas with actionable validation errors.</div>
+          </a>
+
+          <a class="pr-card" href="https://github.com/tscircuit/tscircuit-pullrequest-deterministic-checks/pull/20" target="_blank" rel="noopener">
+            <div class="pr-meta">
+              <span class="pr-repo">deterministic-checks #20</span>
+              <span class="pr-status">CI Passing</span>
+            </div>
+            <div class="pr-title">Preserve repeated dependency versions in package.json diffs</div>
+            <div class="pr-desc">Fixed automated PR checker diff parser so duplicate dependency keys across sections aren't silently overwritten.</div>
+          </a>
+
+          <a class="pr-card" href="https://github.com/tscircuit/circuit-json-to-spice/pull/123" target="_blank" rel="noopener">
+            <div class="pr-meta">
+              <span class="pr-repo">circuit-json-to-spice #123</span>
+              <span class="pr-status">CI Passing</span>
+            </div>
+            <div class="pr-title">Fix SPICE netlist conversion &amp; add regression suite</div>
+            <div class="pr-desc">Resolved simulation netlist translation bug with deterministic test fixtures.</div>
+          </a>
+
+          <a class="pr-card" href="https://github.com/tscircuit/simulation-viewer/pull/3" target="_blank" rel="noopener">
+            <div class="pr-meta">
+              <span class="pr-repo">simulation-viewer #3</span>
+              <span class="pr-status">CI Passing</span>
+            </div>
+            <div class="pr-title">Fix interactive simulation viewer rendering edge case</div>
+            <div class="pr-desc">Resolved React/TypeScript viewer state &amp; visualization issue with automated verification.</div>
+          </a>
+        </div>
+      </section>
+
+      <section id="process">
+        <h2>How Working Together Works</h2>
+        <div class="steps">
+          <div class="card">
+            <div>
+              <div class="step-num">01 / SCOPE</div>
+              <h3>Share the Bug or Spec</h3>
+              <p>Send a short description, repo access (or reproduction steps), and your target deadline.</p>
+            </div>
+          </div>
+          <div class="card">
+            <div>
+              <div class="step-num">02 / BUILD &amp; TEST</div>
+              <h3>Fast Fix With Tests</h3>
+              <p>I reproduce the issue locally, implement a minimal clean fix or script, and add automated tests so it stays fixed.</p>
+            </div>
+          </div>
+          <div class="card">
+            <div>
+              <div class="step-num">03 / DELIVER</div>
+              <h3>Clean PR + Walkthrough</h3>
+              <p>You receive a merge-ready pull request or packaged repo plus a concise summary of what changed and how to run it.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="cta-box">
+          <div>
+            <h2 style="margin-bottom: 6px;">Have a bug to squash or a script to build?</h2>
+            <p style="color: var(--muted);">Fast turnaround on TypeScript, React, Node.js, and Python tasks.</p>
+          </div>
+          <div class="cta-row" style="margin-bottom: 0;">
+            <a class="btn btn-primary" href="https://www.upwork.com/freelancers/~01c9c58ad493f67dd3" target="_blank" rel="noopener">Message on Upwork</a>
+            <a class="btn btn-secondary" href="https://github.com/Jimmyjonny1028" target="_blank" rel="noopener">GitHub Profile</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div>&copy; Samuel Wilden</div>
+      <div style="display: flex; gap: 18px;">
+        <a href="https://github.com/Jimmyjonny1028" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.upwork.com/freelancers/~01c9c58ad493f67dd3" target="_blank" rel="noopener">Upwork</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
